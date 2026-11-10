@@ -2519,13 +2519,17 @@ function parseCeldaMapaCampo(raw) {
   // "PLOT_CODE: G4509 GID:.. ROLE:..", "PLOT_CODE: G4850 PLOT: 250 GID:..".
   const mPlotCode = text.match(/PLOT_CODE\s*:?\s*([^\s:]+)/i);
   if (mPlotCode) {
-    const gid = pares['gid'] || '';
+        // Algunos mapas traen las etiquetas SIN ":" ("Plot_Code G5309 GID 82180
+    // Plot 109 Role Fem"), así que si `pares` no las encontró se buscan
+    // como "ETIQUETA valor" directamente en el texto.
+    const sinDosPuntos = re => { const mm = text.match(re); return mm ? mm[1] : ''; };
+    const gid = pares['gid'] || sinDosPuntos(/\bGID\s*:?\s*(\d+)/i);
     return {
       plot: mPlotCode[1],
-      plotNo: pares['plot no'] || pares['plot'] || '',
-      entry: pares['entry'] || '',
+      plotNo: pares['plot no'] || pares['plot'] || sinDosPuntos(/\bPLOT\s*:?\s*(\d+)\b/i),
+      entry: pares['entry'] || sinDosPuntos(/\bENTRY\s*:?\s*(\S+)/i),
       gid,
-      rol: pares['role'] || pares['rol'] || '',
+      rol: pares['role'] || pares['rol'] || sinDosPuntos(/\bROLE?\s*:?\s*(\S+)/i),
       tieneGid: !!gid
     };
   }
