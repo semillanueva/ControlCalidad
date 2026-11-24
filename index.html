@@ -2623,7 +2623,9 @@ function esEncabezadoGridMapaCampo(v) {
   const t = String(v ?? '').trim().toLowerCase();
   // Tolera letras repetidas por error de tipeo ("Surccos", visto en el
   // mapa Finca 2026C, hoja 2_Joc_baj).
-  return /^(r+o+w+s?|s+u+r+c+o+s?)(\s*[\\/]\s*(r+o+w+s?|s+u+r+c+o+s?))?$/.test(t);
+  // También acepta "Faja" / "Range" ("Faja \\ Surco", visto en el mapa
+  // 05_VIVERO_LINEAS_PARENTAL_2026C, hoja "Mapa de Campo").
+  return /^(r+o+w+s?|s+u+r+c+o+s?|f+a+j+a+s?|r+a+n+g+e+s?)(\s*[\\/]\s*(r+o+w+s?|s+u+r+c+o+s?|f+a+j+a+s?|r+a+n+g+e+s?))?$/.test(t);
 }
 
 function parseGridMapaCampo(rows) {
