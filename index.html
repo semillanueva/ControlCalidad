@@ -129,6 +129,12 @@
   .cell-campo.pendiente { background:#eef0f2; }
   .cell-campo.ok { background:var(--accent); color:#fff; font-weight:700; border-color:#0e4a2b; }
   .cell-campo.alerta { background:var(--badbg); }
+  /* Siguiente sobre esperado: borde ámbar para ubicarlo de un vistazo */
+  .cell-campo.siguiente { outline:3px solid #f9ab00; outline-offset:-3px; }
+  /* Encabezado de surcos y columna de Faja fijos al desplazarse */
+  #gridWrapCampo thead th { position:sticky; top:0; z-index:2; }
+  #gridWrapCampo thead th:first-child { left:0; z-index:3; }
+  #gridWrapCampo td.campo-label { position:sticky; left:0; z-index:1; background:#fff; }
 </style>
 </head>
 <body>
@@ -3025,6 +3031,7 @@ async function cargarMapaCampo(loc) {
     const tr = document.createElement('tr');
     const tdLabel = document.createElement('td');
     tdLabel.textContent = fila.label;
+    tdLabel.className = 'campo-label';
     tdLabel.style.fontWeight = '700';
     tr.appendChild(tdLabel);
 
@@ -3076,6 +3083,7 @@ async function cargarMapaCampo(loc) {
   wrap.appendChild(table);
 
   campoOrdenEsperado.sort((a, b) => plotNumeroCampo(a) - plotNumeroCampo(b));
+  moverMapaCampo(null, true); // marca y muestra el primer Plot a escanear
 
   $('infoMapaCampo').style.display = 'block';
   $('infoEstudioCampo').textContent = loc.estudio || '—';
@@ -3206,6 +3214,34 @@ function pintarCeldaCampo(registro, estado) {
   });
 }
 
+/* ---- Desplazamiento automático del mapa ----
+   Después de cada escaneo el mapa se mueve solo (izquierda/derecha y
+   arriba/abajo) para dejar centrada la celda relevante:
+     * si el escaneo fue OK -> el SIGUIENTE Plot esperado (a donde va el sobre que sigue);
+     * si hubo alerta/duplicado -> la celda del Plot escaneado, para ver el problema.
+   El siguiente Plot esperado queda marcado con borde ámbar. */
+function enfocarCeldaCampo(td) {
+  if (!td) return;
+  const wrap = $('gridWrapCampo');
+  const wr = wrap.getBoundingClientRect(), r = td.getBoundingClientRect();
+  const left = wrap.scrollLeft + (r.left - wr.left) - (wrap.clientWidth - r.width) / 2;
+  const top = wrap.scrollTop + (r.top - wr.top) - (wrap.clientHeight - r.height) / 2;
+  wrap.scrollTo({ left: Math.max(0, left), top: Math.max(0, top), behavior: 'smooth' });
+}
+
+function marcarSiguienteCampo() {
+  document.querySelectorAll('#gridWrapCampo td.siguiente').forEach(td => td.classList.remove('siguiente'));
+  const reg = campoRegPorPlot.get(campoOrdenEsperado[campoPuntero]);
+  if (reg && reg.tds) reg.tds.forEach(td => td.classList.add('siguiente'));
+  return reg || null;
+}
+
+function moverMapaCampo(regEscaneado, ok) {
+  const siguiente = marcarSiguienteCampo();
+  const destino = ok ? (siguiente || regEscaneado) : (regEscaneado || siguiente);
+  if (destino && destino.tds && destino.tds.length) enfocarCeldaCampo(destino.tds[0]);
+}
+
 function registrarHistorialCampo(codigo, reg, resultado) {
   campoHistorial.unshift({
     hora: new Date().toLocaleTimeString(),
@@ -3222,6 +3258,7 @@ function registrarHistorialCampo(codigo, reg, resultado) {
     '<td>' + esc(h.rango || '-') + '</td>' +
     '<td><span class="' + cls + '">' + esc(h.resultado) + '</span></td>';
   tb.prepend(tr);
+  moverMapaCampo(reg, resultado === 'OK');
 }
 
 // Lectores que no mandan Enter: se detecta la entrada rápida (lector) con
@@ -3400,6 +3437,7 @@ $('btnReiniciarCampo').addEventListener('click', () => {
   $('verdictCampo').className = 'verdict';
   $('verdictCampo').textContent = 'Reiniciado. Escanee los sobres en orden.';
   actualizarContadoresCampo();
+  moverMapaCampo(null, true);
 });
 
 /* -------------------------------------------------------------------------
