@@ -235,7 +235,7 @@
   </div>
   <table id="histTable">
     <thead><tr>
-      <th>Hora</th><th>LOT UID origen</th><th>OBS UNIT ID</th>
+      <th>Fecha y hora</th><th>LOT UID origen</th><th>OBS UNIT ID</th>
       <th>GID origen</th><th>GID vivero</th>
       <th>DESIG origen</th><th>DESIG vivero</th>
       <th>ENTRY</th><th>PLOT_CODE</th><th>Resultado</th>
@@ -340,7 +340,7 @@
   </div>
   <table id="histGenbankTable">
     <thead><tr>
-      <th>Hora</th><th>LOT UID</th><th>GID</th><th>DESIGNATION</th><th>Disponible</th><th>Foto</th>
+      <th>Fecha y hora</th><th>LOT UID</th><th>GID</th><th>DESIGNATION</th><th>Disponible</th><th>Foto</th>
     </tr></thead>
     <tbody></tbody>
   </table>
@@ -365,7 +365,7 @@
   <div class="table-wrap">
     <table id="reporteTable">
       <thead><tr>
-        <th>Orden</th><th>GID</th><th>Nombre BMS</th><th>Disponible</th><th>Ubicación (BMS)</th><th>Peso (archivo EK)</th><th>Ubicación (archivo EK)</th><th>Estado Validación EK</th><th>Escaneado en Genbank</th><th>Última hora</th><th>Foto</th>
+        <th>Orden</th><th>GID</th><th>Nombre BMS</th><th>Disponible</th><th>Ubicación (BMS)</th><th>Peso (archivo EK)</th><th>Ubicación (archivo EK)</th><th>Estado Validación EK</th><th>Escaneado en Genbank</th><th>Último escaneo</th><th>Foto</th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -438,7 +438,7 @@
   <h2>Historial de escaneos</h2>
   <div class="table-wrap">
     <table id="histCampoTable">
-      <thead><tr><th>Hora</th><th>Código escaneado</th><th>Plot</th><th>Entry</th><th>GID</th><th>Rol</th><th>Rango/Faja</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Fecha y hora</th><th>Código escaneado</th><th>Plot</th><th>Entry</th><th>GID</th><th>Rol</th><th>Rango/Faja</th><th>Resultado</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -499,7 +499,7 @@
   <h2>Listado del envío</h2>
   <div class="table-wrap" id="tableWrapPaquete">
     <table id="tablaPaqueteTable">
-      <thead><tr><th>No.</th><th>OBS_UNIT_ID</th><th>Planta</th><th>GID</th><th>Estado</th><th>Hora recibido</th></tr></thead>
+      <thead><tr><th>No.</th><th>OBS_UNIT_ID</th><th>Planta</th><th>GID</th><th>Estado</th><th>Fecha y hora recibido</th></tr></thead>
       <tbody><tr><td colspan="6" style="color:#888;">El listado aparecerá aquí cuando cargue el Packing List.</td></tr></tbody>
     </table>
   </div>
@@ -507,7 +507,7 @@
   <h2>Historial de escaneos</h2>
   <div class="table-wrap">
     <table id="histPaqueteTable">
-      <thead><tr><th>Hora</th><th>Código escaneado</th><th>Planta</th><th>GID</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Fecha y hora</th><th>Código escaneado</th><th>Planta</th><th>GID</th><th>Resultado</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -572,7 +572,7 @@
   </div>
   <div class="table-wrap">
     <table id="histLoteTable">
-      <thead><tr><th>Hora</th><th>GID escaneado</th><th>LOT_UID</th><th>Ubicación</th><th>Disponible</th><th>LOT_UID Etiqueta 2</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Fecha y hora</th><th>GID escaneado</th><th>LOT_UID</th><th>Ubicación</th><th>Disponible</th><th>LOT_UID Etiqueta 2</th><th>Resultado</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -631,7 +631,7 @@
   <h2>Lista del Bulk</h2>
   <div class="table-wrap">
     <table id="tablaBulkTable">
-      <thead><tr><th>NOMBRE BULK</th><th>GID</th><th>Peso esperado</th><th>#Semillas esperado</th><th>Estado</th><th>LOT_UID escaneado</th><th>Hora</th></tr></thead>
+      <thead><tr><th>NOMBRE BULK</th><th>GID</th><th>Peso esperado</th><th>#Semillas esperado</th><th>Estado</th><th>LOT_UID escaneado</th><th>Fecha y hora</th></tr></thead>
       <tbody><tr><td colspan="7" style="color:#888;">La lista aparecerá aquí cuando cargue el archivo.</td></tr></tbody>
     </table>
   </div>
@@ -639,7 +639,7 @@
   <h2>Historial de escaneos</h2>
   <div class="table-wrap">
     <table id="histBulkTable">
-      <thead><tr><th>Hora</th><th>LOT_UID escaneado</th><th>GID</th><th>Bulk</th><th>Peso esperado</th><th>Resultado</th></tr></thead>
+      <thead><tr><th>Fecha y hora</th><th>LOT_UID escaneado</th><th>GID</th><th>Bulk</th><th>Peso esperado</th><th>Resultado</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -704,7 +704,7 @@
   <h2>Secuencia escaneada</h2>
   <div class="table-wrap" id="fzWrap">
     <table id="fzTable">
-      <thead><tr><th>#</th><th>LOT_UID Sobre</th><th>LOT_UID Ziploc</th><th>Resultado</th><th>Detalle</th><th>Hora</th></tr></thead>
+      <thead><tr><th>#</th><th>LOT_UID Sobre</th><th>LOT_UID Ziploc</th><th>Resultado</th><th>Detalle</th><th>Fecha y hora</th></tr></thead>
       <tbody><tr><td colspan="6" style="color:#888;">Aún no hay escaneos.</td></tr></tbody>
     </table>
   </div>
@@ -736,6 +736,13 @@
    con el token de Workbench. Todo queda registrado en los paneles de
    diagnóstico para poder ajustar rápido si hace falta.
    ========================================================================= */
+
+// Fecha y hora del escaneo (dd/mm/aaaa hh:mm:ss), usada en todos los historiales.
+function fechaHoraEscaneo() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' +
+         p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
 
 let bearerToken = '';
 let workbenchToken = '';
@@ -1607,7 +1614,7 @@ function evaluate() {
 function pushHistory(result) {
   const o = cur.origen, v = cur.vivero;
   const rec = {
-    hora: new Date().toLocaleTimeString(),
+    hora: fechaHoraEscaneo(),
     lot: o.code, obs: v.code,
     gidO: o.gid, gidV: v.gid,
     desO: o.desig, desV: v.desig,
@@ -1649,7 +1656,7 @@ $('btnClear').addEventListener('click', () => {
 
 $('btnExport').addEventListener('click', () => {
   if (!history.length) { alert('No hay historial para exportar.'); return; }
-  const headers = ['Hora','LOT UID origen','OBS UNIT ID','GID origen','GID vivero','DESIG origen','DESIG vivero','ENTRY','PLOT','Resultado'];
+  const headers = ['Fecha y hora','LOT UID origen','OBS UNIT ID','GID origen','GID vivero','DESIG origen','DESIG vivero','ENTRY','PLOT','Resultado'];
   const rows = [headers.join(',')];
   history.forEach(h => {
     const vals = [h.hora, h.lot, h.obs, h.gidO, h.gidV, h.desO, h.desV, h.entry, h.plot, h.result];
@@ -1733,7 +1740,7 @@ function procesarEscaneoGenbank(code) {
 
 function agregarHistorialGenbank() {
   if (!genbankActual) return;
-  historialGenbank.unshift({ hora: new Date().toLocaleTimeString(), ...genbankActual });
+  historialGenbank.unshift({ hora: fechaHoraEscaneo(), ...genbankActual });
   renderHistorialGenbank();
 }
 
@@ -2396,7 +2403,7 @@ function renderReporte() {
 
 function exportarReporte() {
   if (!reportRows.length) { alert('No hay reporte generado.'); return; }
-  const headers = ['Orden', 'GID', 'Nombre BMS', 'Disponible', 'Ubicación (BMS)', 'Peso (archivo EK)', 'Ubicación (archivo EK)', 'Estado validación EK', 'Escaneado en Genbank', 'Veces', 'Última hora'];
+  const headers = ['Orden', 'GID', 'Nombre BMS', 'Disponible', 'Ubicación (BMS)', 'Peso (archivo EK)', 'Ubicación (archivo EK)', 'Estado validación EK', 'Escaneado en Genbank', 'Veces', 'Último escaneo'];
   const rows = [headers.join(',')];
   reportRows.forEach(r => {
     const vals = [r.orden, r.gid, r.nombre, r.disponible, r.ubicacionBMS, r.pesoArchivo, r.ubicacionArchivo, r.estadoValidacion, r.veces > 0 ? 'Sí' : 'No', r.veces, r.ultimaHora];
@@ -3244,7 +3251,7 @@ function moverMapaCampo(regEscaneado, ok) {
 
 function registrarHistorialCampo(codigo, reg, resultado) {
   campoHistorial.unshift({
-    hora: new Date().toLocaleTimeString(),
+    hora: fechaHoraEscaneo(),
     codigo, plot: reg ? reg.plot : codigo, entry: reg ? reg.entry : '',
     gid: reg ? reg.gid : '', rol: reg ? reg.rol : '', rango: reg ? reg.rangeLabel : '', resultado
   });
@@ -3864,7 +3871,7 @@ function procesarEscaneoPaquete(codigoRaw) {
     return;
   }
 
-  const hora = new Date().toLocaleTimeString();
+  const hora = fechaHoraEscaneo();
   let item = paqueteIndex.get(codigo);
   let aprox = false;
   if (!item) {
@@ -4000,7 +4007,7 @@ $('btnReiniciarPaquete').addEventListener('click', () => {
 
 $('btnExportPaquete').addEventListener('click', () => {
   if (!paqueteLista.length) { alert('Cargue el Packing List primero.'); return; }
-  const headers = ['No.', 'OBS_UNIT_ID', 'PLANTA', 'GID_GENERADO', 'Estado', 'Hora recibido', 'Veces escaneado'];
+  const headers = ['No.', 'OBS_UNIT_ID', 'PLANTA', 'GID_GENERADO', 'Estado', 'Fecha y hora recibido', 'Veces escaneado'];
   const rows = [headers.join(',')];
   paqueteLista.forEach(item => {
     const vals = [item.no, item.obsUnitId, item.planta, item.gid, item.estado === 'recibido' ? 'RECIBIDO' : 'PENDIENTE', item.horaRecibido || '', item.veces || 0];
@@ -4010,7 +4017,7 @@ $('btnExportPaquete').addEventListener('click', () => {
   if (extras.length) {
     rows.push('');
     rows.push('"CÓDIGOS ESCANEADOS QUE NO ESTÁN EN EL ARCHIVO"');
-    rows.push(['Hora', 'Código'].join(','));
+    rows.push(['Fecha y hora', 'Código'].join(','));
     extras.forEach(h => rows.push('"' + h.hora + '","' + String(h.codigo).replace(/"/g, '""') + '"'));
   }
   const csv = '\uFEFF' + rows.join('\n');
@@ -4099,7 +4106,7 @@ function procesarEscaneoLote(codigoRaw) {
   ocultarMultiLote();
   resetearEtiqueta2();
   const lotes = lotesPorGid.get(gid);
-  const hora = new Date().toLocaleTimeString();
+  const hora = fechaHoraEscaneo();
 
   if (!lotes || !lotes.length) {
     pintarVerdictoLote('', 'Verificando GID ' + esc(gid) + ' en BMS&hellip;', 'un momento');
@@ -4290,7 +4297,7 @@ function procesarEscaneoEtiqueta2(codigoRaw) {
     return;
   }
   const { gid } = etiqueta2Estado;
-  const hora = new Date().toLocaleTimeString();
+  const hora = fechaHoraEscaneo();
   const lote = lotIndex.get(codigo.toUpperCase());
   const gidLote = lote ? String(lote.gid || '').trim().replace(/\.0$/, '') : '';
   const reg = { hora, gid, lotUID: lote ? lote.lotUID : '', ubicacion: lote ? (lote.ubicacion || '') : '', disponible: '', obsEtq2: codigo, resultado: '' };
@@ -4329,7 +4336,7 @@ $('btnLimpiarLote').addEventListener('click', () => {
 
 $('btnExportLote').addEventListener('click', () => {
   if (!historialLote.length) { alert('No hay historial para exportar.'); return; }
-  const headers = ['Hora', 'GID escaneado', 'LOT_UID', 'Ubicación', 'Disponible', 'LOT_UID Etiqueta 2', 'Resultado'];
+  const headers = ['Fecha y hora', 'GID escaneado', 'LOT_UID', 'Ubicación', 'Disponible', 'LOT_UID Etiqueta 2', 'Resultado'];
   const rows = [headers.join(',')];
   historialLote.forEach(h => {
     const vals = [h.hora, h.gid, h.lotUID, h.ubicacion, h.disponible, h.obsEtq2, h.resultado];
@@ -4556,7 +4563,7 @@ function procesarEscaneoBulk(codigoRaw) {
   if (!lotIndex.size) { $('subBulk').innerHTML = '<span class="hl-bad">Carga primero el catálogo de lotes desde BMS (arriba).</span>'; return; }
   ocultarMultiBulk();
   $('subBulk').innerHTML = '';
-  const hora = new Date().toLocaleTimeString();
+  const hora = fechaHoraEscaneo();
 
   const hit = lotIndex.get(code.toUpperCase());
   if (!hit) {
@@ -4680,7 +4687,7 @@ function reiniciarBulk() {
 function exportarBulk() {
   if (!bulkRows.length) { alert('Cargue el archivo de bulk primero.'); return; }
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const rows = [['NOMBRE BULK', 'GID', 'Peso esperado', '#Semillas esperado', 'Estado', 'LOT_UID escaneado', 'Hora'].join(',')];
+  const rows = [['NOMBRE BULK', 'GID', 'Peso esperado', '#Semillas esperado', 'Estado', 'LOT_UID escaneado', 'Fecha y hora'].join(',')];
   bulkRows.forEach(r => {
     rows.push([r.nombreBulk, r.gid, r.pesoEsperado, r.semillasEsperado, r.estado === 'ok' ? 'CONFIRMADO' : 'PENDIENTE', r.lotUid, r.hora].map(q).join(','));
   });
@@ -4688,7 +4695,7 @@ function exportarBulk() {
   if (alertas.length) {
     rows.push('');
     rows.push('"ALERTAS DURANTE EL ESCANEO"');
-    rows.push(['Hora', 'LOT_UID', 'GID', 'Resultado'].join(','));
+    rows.push(['Fecha y hora', 'LOT_UID', 'GID', 'Resultado'].join(','));
     alertas.forEach(h => rows.push([h.hora, h.lotUid, h.gid, h.resultado].map(q).join(',')));
   }
   const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -4749,7 +4756,7 @@ const fz = {
   hist: []              // snapshots para "Deshacer último"
 };
 
-const fzHora = () => new Date().toLocaleTimeString();
+const fzHora = () => fechaHoraEscaneo();
 
 function fzBeep(ok) {
   try {
@@ -5032,7 +5039,7 @@ $('fzBtnExcel').addEventListener('click', async () => {
   bRow.getCell(1).alignment = { vertical: 'middle' };
   ws.addRow([]);
 
-  const hdr = ws.addRow(['#', 'LOT_UID Sobre', 'LOT_UID Ziploc', 'Resultado', 'Detalle', 'Hora']);
+  const hdr = ws.addRow(['#', 'LOT_UID Sobre', 'LOT_UID Ziploc', 'Resultado', 'Detalle', 'Fecha y hora']);
   hdr.eachCell(cell => {
     cell.font = { bold: true, color: { argb: 'FFFFFFFF' } };
     cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F6F43' } };
